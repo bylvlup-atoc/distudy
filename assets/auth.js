@@ -5,6 +5,15 @@ const DS=window.DS,{$,$$,esc,ic}=DS;
 const DOM='@distudy.kz';
 const toEmail=l=>String(l).trim().toLowerCase()+DOM;
 
+/* ---------- байланыс ---------- */
+const WA='77023610004',WA_T='+7 702 361 00 04',IG='karabayeva_diana';
+const waUrl=t=>'https://wa.me/'+WA+(t?'?text='+encodeURIComponent(t):'');
+const igUrl='https://instagram.com/'+IG;
+const I_WA='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
+const I_IG='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
+DS.contacts={WA,WA_T,IG,waUrl,igUrl,I_WA,I_IG};
+const ext='target="_blank" rel="noopener"';
+
 DS.mount=h=>{$('#root').innerHTML=h;DS.shell=null;DS.afterRender()};
 
 /* ---------- лендинг ---------- */
@@ -13,6 +22,10 @@ DS.landing=()=>{
  ['bio','Биология','7–8-сынып','Экожүйелер, тозаңдану мен ұрықтану, онтогенез. Жаңа тақырыптар үнемі қосылады.'],
  ['onat','Жаратылыстану олимпиада','5–6-сынып','Олимпиада сұрақтары, дұрыс жауап және түсіндірме, жеке тест модулі.'],
  ['obio','Биология олимпиада','Биологияның 7 бөлімі','Ботаника, зоология, генетика, экология және т.б. Сурет, кесте, график дәлелдері.']];
+ const pc=[['НЗМ-ге дайындық','6-сынып → 7-сынып','НЗМ-ге түсу емтиханы форматындағы жаратылыстану тесттері, түсіндірмесімен.',0,'chart'],
+ ['ҰБТ: Биология','10–11-сынып','ҰБТ форматындағы тесттер, тақырыптық модульдер, сынақ ҰБТ және талдау.',1,'leaf'],
+ ['Олимпиадаға дайындық','5–11-сынып','Облыстық және республикалық олимпиада есептері, мұғаліммен жеке жұмыс.',0,'spark'],
+ ['Жеке сабақ','Онлайн · кез келген сынып','Түсінбеген тақырыпты мұғаліммен бірге жеке талдау. Уақытты WhatsApp арқылы келісеміз.',0,'users']];
  const ft=[['layers','Презентация мен тест','Әр тақырыпта оқулық негізіндегі слайдтар және НЗМ форматындағы тапсырмалар.'],
  ['chart','Прогресс көрінеді','Қай сабақ аяқталды, қай тестте қанша балл алдың — барлығы бір жерде.'],
  ['clip','Үй жұмысы онлайн','Тапсырманы алып, жауабыңды немесе суретін жіберіп, мұғалімнің бағасын көр.'],
@@ -20,23 +33,29 @@ DS.landing=()=>{
  ['shield','Жеке кабинет','Әр оқушының өз логині мен паролі бар. Деректер басқаға көрінбейді.'],
  ['spark','Кез келген құрылғыда','Телефонда, планшетте немесе компьютерде бірдей ыңғайлы ашылады.']];
  DS.mount(`<div class="view">
- <header class="nav"><div class="in">${DS.logo()}<nav class="lk"><a class="h" href="#courses" data-act="scroll">Курстар</a><a class="h" href="#how" data-act="scroll">Қалай жұмыс істейді</a><a class="h" href="#feat" data-act="scroll">Мүмкіндіктер</a><a href="#/login" class="btn sm">Кіру</a></nav></div></header>
- <section class="hero"><div class="wrap"><span class="pill rv">6-сынып Жаратылыстану · 7–8-сынып Биология</span>
+ <header class="nav"><div class="in">${DS.logo()}<nav class="lk"><a class="h" href="#courses" data-act="scroll">Курстар</a><a class="h" href="#how" data-act="scroll">Қалай жұмыс істейді</a><a class="h" href="#feat" data-act="scroll">Мүмкіндіктер</a><a class="h" href="#prep" data-act="scroll">ҰБТ · НЗМ</a><a class="h" href="#contact" data-act="scroll">Байланыс</a><a class="soc" href="${igUrl}" ${ext} aria-label="Instagram">${I_IG}</a><a class="soc wa" href="${waUrl('Сәлеметсіз бе! DiStudy туралы сұрағым бар.')}" ${ext} aria-label="WhatsApp">${I_WA}</a><a href="#/login" class="btn sm">Кіру</a></nav></div></header>
+ <section class="hero"><div class="wrap"><span class="pill rv">Жаратылыстану · Биология · НЗМ · ҰБТ</span>
  <h1 class="rv" style="--i:1">Табиғатты<br><span style="white-space:nowrap">қадам-қадаммен</span> меңгер</h1>
  <p class="rv" style="--i:2">Әр модульде сапалы презентация мен тест. Оқулық материалы, суреттер және НЗМ/ҰБТ форматындағы сұрақтар бір жерде.</p>
- <div class="row rv" style="--i:3;justify-content:center"><a class="btn lg" href="#/register">Тіркелу</a><a class="btn lg ghost" href="#/login">Кіру</a></div>
+ <div class="row rv" style="--i:3;justify-content:center"><a class="btn lg" href="#/register">Тіркелу</a><a class="btn lg ghost" href="#/login">Кіру</a><a class="btn lg wa" href="${waUrl('Сәлеметсіз бе! DiStudy курстары туралы білгім келеді.')}" ${ext}>${I_WA}WhatsApp</a></div>
  <div class="mock rv" style="--i:4"><div class="dots"><i></i><i></i><i></i></div><div class="scr"><div class="sb"><div class="b mut xs" style="padding:4px 12px;letter-spacing:.06em">ЖАРАТЫЛЫСТАНУ</div><div class="a">§19 Молекула мен атом</div><div>§20 Қарапайым және күрделі заттар</div><div>§21 Қайнау температурасы</div></div>
  <div class="ct"><div class="kicker">Мысал сұрақ · Биология</div><h3 style="font-size:23px;margin:8px 0 18px;max-width:520px">Қоректік тізбекте бір деңгейден келесіге энергияның қанша бөлігі өтеді?</h3><div id="dq">${['1 %','10 %','50 %','90 %'].map((t,i)=>`<span class="q-opt" data-act="demo" data-i="${i}"><b>${'ABCD'[i]}</b>${t}</span>`).join('')}</div><p id="dn" class="mut sm" style="min-height:22px;margin:10px 0 0">Жауапты таңдап көр</p></div></div></div></div></section>
- <section class="sec" id="courses"><div class="wrap"><h2 class="on-scroll">Төрт курс</h2><p class="lead on-scroll">Әр курс бөлек ашылады. Керегін таңдап, оқуды бастаңыз.</p><div class="grid4">${cc.map((c,i)=>`<div class="cc on-scroll" style="transition-delay:${i*70}ms"><div class="ico">${ic(i%2?'leaf':'book')}</div><div class="kicker">${c[2]}</div><h3>${c[1]}</h3><p>${c[3]}</p></div>`).join('')}</div></div></section>
+ <section class="sec" id="courses"><div class="wrap"><h2 class="on-scroll">Курстар</h2><p class="lead on-scroll">Әр курс бөлек ашылады. Керегін таңдап, оқуды бастаңыз.</p><div class="grid4">${cc.map((c,i)=>`<div class="cc on-scroll" style="transition-delay:${i*70}ms"><div class="ico">${ic(i%2?'leaf':'book')}</div><div class="kicker">${c[2]}</div><h3>${c[1]}</h3><p>${c[3]}</p></div>`).join('')}</div></div></section>
+ <section class="sec" id="prep" style="padding-top:0"><div class="wrap"><h2 class="on-scroll">Емтиханға дайындық</h2><p class="lead on-scroll">НЗМ-ге түсу және ҰБТ-ға дайындық. Орынды WhatsApp арқылы алдын ала брондаңыз.</p><div class="grid4">${pc.map((c,i)=>`<div class="cc on-scroll" style="transition-delay:${i*70}ms"><div class="ico">${ic(c[4])}</div><div class="kicker">${c[1]}${c[3]?' <span class="pill warn" style="margin-left:6px">Жақында</span>':''}</div><h3>${c[0]}</h3><p>${c[2]}</p><a class="btn sm wa" style="margin-top:18px" href="${waUrl('Сәлеметсіз бе! «'+c[0]+'» курсына жазылғым келеді.')}" ${ext}>${I_WA}WhatsApp арқылы жазылу</a></div>`).join('')}</div></div></section>
  <section class="sec" id="how" style="background:var(--g50)"><div class="wrap"><h2 class="on-scroll">Қалай жұмыс істейді</h2><p class="lead on-scroll">Үш қадам: оқы, тапсыр, алға жыл.</p><div class="steps">${[['01','Тіркел','Логин мен пароль ойлап тап. Профиль бірден ашылады.'],['02','Кодты енгізу','Мұғалімнен алған активация кодын енгіз, курс ашылады.'],['03','Оқы және тапсыр','Слайдтарды қара, тестті орында, үй жұмысын жібер.']].map((s,i)=>`<div class="on-scroll" style="transition-delay:${i*90}ms"><div class="n">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('')}</div></div></section>
  <section class="sec" id="feat"><div class="wrap"><h2 class="on-scroll">Бәрі бір платформада</h2><p class="lead on-scroll">Оқушыға ыңғайлы, мұғалімге түсінікті.</p><div class="feat">${ft.map((f,i)=>`<div class="card flat on-scroll" style="transition-delay:${(i%3)*80}ms"><span class="num">${ic(f[0])}</span><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('')}</div></div></section>
- <section class="sec" style="padding-top:0"><div class="wrap"><div class="cta on-scroll"><h2>Бастауға дайынсың ба?</h2><p>Бір минутта тіркеліп, оқуды баста.</p><a class="btn wht lg" href="#/register">Тегін тіркелу</a></div><div class="foot"><span>© ${new Date().getFullYear()} DiStudy · Жаратылыстану мен Биология</span><span>Автор: @karabayeva_diana</span></div></div></section></div>`);
+ <section class="sec" id="contact" style="padding-top:0"><div class="wrap"><h2 class="on-scroll">Байланыс</h2><p class="lead on-scroll">Сұрағыңыз болса, жазыңыз. Әдетте бір күн ішінде жауап береміз.</p><div class="ctc">
+ <a class="cc on-scroll" href="${waUrl('Сәлеметсіз бе! DiStudy туралы сұрағым бар.')}" ${ext}><div class="ico wa">${I_WA}</div><div class="kicker">WhatsApp</div><h3>${WA_T}</h3><p>Басыңыз, чат бірден ашылады.</p></a>
+ <a class="cc on-scroll" style="transition-delay:70ms" href="${igUrl}" ${ext}><div class="ico ig">${I_IG}</div><div class="kicker">Instagram</div><h3>@${IG}</h3><p>Жаңалықтар, пайдалы посттар мен нәтижелер.</p></a>
+ </div></div></section>
+ <section class="sec" style="padding-top:0"><div class="wrap"><div class="cta on-scroll"><h2>Бастауға дайынсың ба?</h2><p>Бір минутта тіркеліп, оқуды баста.</p><a class="btn wht lg" href="#/register">Тегін тіркелу</a></div><div class="foot"><span>© ${new Date().getFullYear()} DiStudy · Жаратылыстану мен Биология</span><span><a href="${igUrl}" ${ext}>Instagram: @${IG}</a> · <a href="${waUrl()}" ${ext}>WhatsApp: ${WA_T}</a></span></div></div></section>
+ <a class="fab" href="${waUrl('Сәлеметсіз бе! DiStudy туралы сұрағым бар.')}" ${ext} aria-label="WhatsApp-қа жазу">${I_WA}</a></div>`);
 };
 DS.ACT.demo=b=>{$$('#dq .q-opt').forEach(x=>x.classList.remove('ok','bad'));const ok=b.dataset.i==='1';b.classList.add(ok?'ok':'bad');$('#dn').textContent=ok?'Дұрыс! Қалғаны тіршілікке жұмсалып, жылу болып шығады (10 % ережесі).':'Қате. Қайта байқап көр.'};
 DS.ACT.scroll=(b,e)=>{const t=$(b.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'})};
 
 /* ---------- кіру / тіркелу ---------- */
-const side=(t,p)=>`<div class="art">${DS.logo()}<div><h2>${t}</h2><p>${p}</p></div><div class="xs" style="color:#7FBFA0">@karabayeva_diana</div></div>`;
+const side=(t,p)=>`<div class="art">${DS.logo()}<div><h2>${t}</h2><p>${p}</p></div><div class="xs" style="display:flex;gap:14px;flex-wrap:wrap"><a style="color:#7FBFA0" href="${igUrl}" ${ext}>Instagram: @${IG}</a><a style="color:#7FBFA0" href="${waUrl()}" ${ext}>WhatsApp: ${WA_T}</a></div></div>`;
 DS.authView=mode=>{
  const reg=mode==='/register';
  DS.mount(`<div class="auth view">${side(reg?'Бір минутта тіркел де, оқуды баста':'Қайта оралғаныңа қуаныштымыз','Слайдтар, тесттер, үй жұмысы және нәтижелерің — бәрі жеке кабинетте.')}
