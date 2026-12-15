@@ -359,3 +359,9 @@ grant execute on function public.redeem_code(text) to authenticated;
 grant execute on function public.start_mock(int, int) to authenticated;
 grant execute on function public.submit_mock(int, jsonb, int, int) to authenticated;
 grant execute on function public.teacher_overview() to authenticated;
+
+-- Жаңа Supabase жобаларында кестелер Data API-ге өздігінен ашылмайды: кірген пайдаланушыға рұқсат (деректерді RLS қорғайды)
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+grant execute on all functions in schema public to authenticated;
