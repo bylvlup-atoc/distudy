@@ -168,3 +168,4 @@ svg{display:block}.ic{width:20px;height:20px;stroke:currentColor;fill:none;strok
 .fab:hover{transform:scale(1.07)}
 .fab svg{width:30px;height:30px}
 @media(max-width:700px){.ctc{grid-template-columns:1fr}.nav .lk{gap:10px}}
+.cc .plogo{display:block;width:96px;height:auto;background:#fff;border-radius:16px;padding:8px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
