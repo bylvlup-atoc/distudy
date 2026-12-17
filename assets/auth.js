@@ -95,13 +95,13 @@ DS.ACT.register=async f=>{
 };
 
 /* ---------- қосымша қабығы ---------- */
-DS.navFor=role=>role==='teacher'?
- [['/t/overview','home','Шолу'],['/t/students','users','Оқушылар'],['/t/homework','clip','Үй жұмысы',  'hw'],['/t/results','chart','Нәтижелер'],['/lessons','book','Сабақтар'],['/profile','user','Профиль']]:
+DS.navFor=(role,adm)=>role==='teacher'?
+ [['/t/overview','home','Шолу'],['/t/students','users','Оқушылар'],['/t/homework','clip','Үй жұмысы',  'hw'],['/t/results','chart','Нәтижелер'],...(adm?[['/t/admin','shield','Әкімші']]:[]),['/lessons','book','Сабақтар'],['/profile','user','Профиль']]:
  [['/dashboard','home','Басты бет'],['/lessons','book','Сабақтар'],['/homework','clip','Үй жұмысы','hw'],['/results','chart','Нәтижелер'],['/profile','user','Профиль']];
 DS.ensureShell=()=>{
  const p=DS.S.profile;if(DS.shell===p.id){DS.markNav();return}
- DS.mount(`<div class="app"><aside class="side" id="side">${DS.logo()}${DS.navFor(p.role).map(n=>`<a class="nl" href="#${n[0]}" data-nav="${n[0]}">${ic(n[1])}<span>${n[2]}</span>${n[3]?'<span class="bg hide" id="bg-hw"></span>':''}</a>`).join('')}
- <div class="me"><span class="av">${esc(DS.initials(p.full_name))}</span><div class="grow"><div class="b sm" style="line-height:1.25;overflow:hidden;text-overflow:ellipsis">${esc(p.full_name)}</div><div class="xs mut">${p.role==='teacher'?'Мұғалім':p.grade+'-сынып'}</div></div><button class="btn ghost sm" style="padding:8px" data-act="logout" aria-label="Шығу" title="Шығу">${ic('out')}</button></div></aside>
+ DS.mount(`<div class="app"><aside class="side" id="side">${DS.logo()}${DS.navFor(p.role,p.is_admin).map(n=>`<a class="nl" href="#${n[0]}" data-nav="${n[0]}">${ic(n[1])}<span>${n[2]}</span>${n[3]?'<span class="bg hide" id="bg-hw"></span>':''}</a>`).join('')}
+ <div class="me"><span class="av">${esc(DS.initials(p.full_name))}</span><div class="grow"><div class="b sm" style="line-height:1.25;overflow:hidden;text-overflow:ellipsis">${esc(p.full_name)}</div><div class="xs mut">${p.role==='teacher'?(p.is_admin?'Әкімші':'Мұғалім'):(p.grade?p.grade+'-сынып':'Оқушы')}</div></div><button class="btn ghost sm" style="padding:8px" data-act="logout" aria-label="Шығу" title="Шығу">${ic('out')}</button></div></aside>
  <div class="scrim" id="scrim" data-act="menu"></div>
  <div><div class="top">${DS.logo()}<button class="ham" data-act="menu" aria-label="Мәзір">${ic('menu')}</button></div><main class="main"><div id="view"></div></main></div></div>`);
  DS.shell=p.id;DS.markNav();
@@ -112,9 +112,32 @@ DS.ACT.menu=()=>{$('#side').classList.toggle('on');$('#scrim').classList.toggle(
 DS.ACT.logout=async()=>{await DS.sb.auth.signOut();DS.S={};DS.go('/login')};
 DS.setBadge=n=>{const b=$('#bg-hw');if(b){b.textContent=n;b.classList.toggle('hide',!n)}};
 
+/* ---------- Daiyndal-дан бір батырмамен кіру ---------- */
+DS.sso=async path=>{
+ const t=new URLSearchParams(path.split('?')[1]||'').get('t')||'';
+ DS.mount(`<div class="auth"><div class="box" style="grid-column:1/-1"><div style="max-width:420px;text-align:center">${DS.logo()}<h1 style="font-size:26px;margin:24px 0 8px">Кіріп жатырмыз…</h1><p class="mut">Daiyndal тіркелгісі тексерілуде</p></div></div></div>`);
+ DS.ssoDone=true;
+ try{
+  const r=await fetch('/api/sso',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.access_token)throw new Error(j.error||'Кіру мүмкін болмады');
+  const{data,error}=await DS.sb.auth.setSession({access_token:j.access_token,refresh_token:j.refresh_token});
+  if(error)throw error;
+  if(data&&data.session&&DS.S.profile&&DS.S.profile.id===data.session.user.id){DS.ssoDone=false;DS.ssoBusy=false;history.replaceState(null,'','#/');return DS.resolve()}
+ }catch(e){
+  DS.ssoDone=false;DS.ssoBusy=false;
+  DS.mount(`<div class="auth"><div class="box" style="grid-column:1/-1"><div style="max-width:420px;text-align:center">${DS.logo()}<h1 style="font-size:26px;margin:24px 0 8px">Кіру мүмкін болмады</h1><p class="mut">${esc(e.message||'Қате')}</p><a class="btn" href="#/login" onclick="history.replaceState(null,'','#/login')">Логинмен кіру</a></div></div></div>`);
+ }
+};
+
 /* ---------- маршрутизатор ---------- */
 DS.resolve=async()=>{
  const path=(location.hash||'#/').slice(1)||'/',u=DS.S.profile;
+ if(path.startsWith('/sso')){
+  if(DS.ssoDone&&u){DS.ssoDone=false;DS.ssoBusy=false;history.replaceState(null,'','#/');return DS.resolve()}
+  if(!DS.ssoBusy&&DS.sb){DS.ssoBusy=true;return DS.sso(path)}
+  return;
+ }
  if(!u){if(path==='/login'||path==='/register')return DS.authView(path);if(path==='/')return DS.landing();return DS.go('/login')}
  if(['/','/login','/register'].includes(path))return DS.go(u.role==='teacher'?'/t/overview':'/dashboard');
  DS.ensureShell();
